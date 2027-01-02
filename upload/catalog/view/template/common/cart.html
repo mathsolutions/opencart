@@ -27,10 +27,12 @@
           <td class="text-end text-nowrap">x {{ product.quantity }}</td>
           <td class="text-end">{{ product.total | tax: product.tax_class_id, config_tax | currency: currency }}</td>
           <td class="text-end">
-            <form @ref="form-cart">
+
+            <form @submit="deleteProduct">
               <input type="hidden" name="key" value="{{ product.cart_id }}">
-              <button type="submit" title="{{ button_remove }}" class="btn btn-danger"><i class="fa-solid fa-circle-xmark"></i></button>
+              <button type="submit" @bind="submitter" title="{{ button_remove }}" class="btn btn-danger"><i class="fa-solid fa-circle-xmark"></i></button>
             </form>
+
           </td>
         </tr>
         {% endfor %}
