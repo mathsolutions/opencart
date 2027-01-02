@@ -1,9 +1,6 @@
 import { WebComponent } from '../index.js';
 import { loader, local } from '../index.js';
 
-// Config
-const config = await loader.config('default');
-
 // Language
 const language = await loader.language('catalog/manufacturer_list');
 
@@ -18,9 +15,9 @@ export default class ManufacturerList extends WebComponent {
 
         for (let manufacturer of manufacturers) {
             if (local.get('language') in manufacturer.description) {
-                data.categories.manufacturer.push({
+                data.get('manufacturers').push({
                     manufacturer_id: manufacturer.manufacturer_id,
-                    name: name,
+                    name: manufacturer.description[local.get('language')].name,
                     image: manufacturer.image
                 });
             }
