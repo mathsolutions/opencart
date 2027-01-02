@@ -30,11 +30,11 @@ export default class CheckoutRegister extends WebComponent {
 
         let json = await ajax.get('action.php?route=checkout/register.token&language=' + local.get('language'));
 
-		console.log(json);
-
         if (json.token) {
             this.#token = json.token;
 		}
+
+		console.log(this.alert);
     }
 
     async handleSubmit(e) {
