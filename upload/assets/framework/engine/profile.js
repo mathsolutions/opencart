@@ -4,12 +4,24 @@ import { State } from './state.js';
 class Profile { 
 	data = new Map();
 
-	create(key, element) {
+	create(key, element, refs) {
 		if (!this.data.has(key)) return null;
-		
+
 		const instance = new (this.data.get(key))(element);
 		
-		return instance;
+		let proxy = new Proxy(instance, {
+            get: (target, key, receiver) => {				
+				if (key in target) return Reflect.get(target, key, receiver);
+			
+                return refs.get(key);
+			},
+			has: (target, key) => {
+				return key in target || refs.has(key);
+			}
+		});
+
+
+		return proxy;
 	}
 
 	set(key, value) {
@@ -28,6 +40,24 @@ class Profile {
 
 	delete(key) {
 		this.data.delete(key);
+	}
+}
+
+class HtmlComponent { 
+	constructor(name, element, ref) {
+		this.element = element;
+
+		Object.defineProperty(this.element, name, {
+			get: () => this,
+			configurable: true
+		});
+		
+		this.state = new State(this.states(), this.stateChangedCallback.bind(this));
+		
+		Object.defineProperty(this.element, 'state', {
+			get: () => this.state,
+			configurable: true
+		});
 	}
 }
 
@@ -55,18 +85,13 @@ class Form {
 		});
 	}
 	
-	stateChangedCallback(changed, snapshot) {
-		console.log(changed, snapshot);
-
-		
+	stateChangedCallback(changed, snapshot) {		
 		if (changed.includes('success')) this.handleSuccess(snapshot.success);
 		if (changed.includes('error')) this.handleError(snapshot.error);
 	}
 
 	handleSuccess(success) {
 		console.log(success);
-
-
 
 		if (this.alert) this.alert.innerHTML = `<ui-alert type="success">${success}</ui-alert>`;
 		
@@ -110,6 +135,8 @@ export class Button {
 	constructor(element) {
 		this.element = element;
 		this.html = this.element.innerHTML;
+
+		console.log(this.alert);
 
 		Object.defineProperty(this.element, 'button', {
 			get: () => this,
