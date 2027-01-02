@@ -91,7 +91,5 @@ export class Stylesheet {
         } else {
             throw new Error(`[Stylesheet] Could not load stylesheet file ${path}!`);
         }
-
-        return undefined;
 	}
 }
