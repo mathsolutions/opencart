@@ -31,8 +31,6 @@ export default class Cart {
 		product_id = Number(product_id);
 		quantity = Number(quantity);
 		subscription_plan_id = Number(subscription_plan_id);
-		
-		console.log('add', product_id, quantity, option, subscription_plan_id);
 
         // Load product data information
         if (!this.#data.has(product_id)) {
@@ -44,8 +42,6 @@ export default class Cart {
         }
 
 		let index = this.#items.findIndex(item => item.product_id == product_id && JSON.stringify(item.option) == JSON.stringify(option) && item.subscription_plan_id == subscription_plan_id);
-
-		console.log(index);
 
 		if (index !== -1) {
 			this.#items[index].quantity += quantity;
@@ -82,7 +78,9 @@ export default class Cart {
     getProducts() {
         let product_data = [];
 
-        for (let item of this.#items) {
+		for (let item of this.#items) {
+			console.log(item.product_id, 'PRODUCT', item);
+
             let stock_status = true;
 
             let product_info = this.#data.get(item.product_id);
@@ -98,18 +96,21 @@ export default class Cart {
 
 			for (let [key, value] of Object.entries(item.option)) {
 				console.log(key, value);
-
-				// Get option info
-				let option_info = product_info.get('options').find(option => option.product_option_id == key);
+				console.log(product_info.get('options'));
 				
-				console.log(option_info);
+				// Get option info
+				let option_info = product_info.get('options').find(option => Number(option.product_option_id) == Number(value.product_option_id));
+				
+				console.log('OPTION', option_info);
+				
+				//if (option_info) 
 
-				if (!option_info) continue;
+				//if (!option_info) continue;
 
 				if (option_info.type == 'select' || option_info.type == 'radio') {
-					let option_value_info = option_info.option_value.find(option => option.product_option_value_id == value);
+					let option_value_info = option_info.option_value.find(option => option.product_option_value_id == value.product_option_value_id);
 
-					console.log(option_value_info);
+					//console.log(option_value_info);
 
 					if (!option_value_info) continue;
 
