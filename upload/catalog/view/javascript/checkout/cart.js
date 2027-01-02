@@ -8,7 +8,7 @@ const config = await loader.config('default');
 const language = await loader.language('checkout/cart');
 
 export default class CheckoutCart extends WebComponent {
-    async render(){
+    async render() {
         let data = new Map();
 
         data.set('products', cart.getProducts());
@@ -45,10 +45,10 @@ export default class CheckoutCart extends WebComponent {
 
                     //console.log(Object.fromEntries(form));
                     for (let product of json['products']) {
-                        cart.add(product);
+						cart.add(product.product_id, product.quantity, product.option, product.subscription_plan_id);
                     }
 
-                    this.cart.update();
+                    //this.cart.update();
                 }
             },
             handleError: (e) => {
@@ -60,31 +60,27 @@ export default class CheckoutCart extends WebComponent {
     async deleteProduct(e) {
         e.preventDefault();
 
-        var element = this;
+		console.log(this.form);
 
 		await ajax.post('action.php?route=checkout/cart.delete&language=' + local.get('language'), {
 			data: new FormData(this.form),
-			handleSend: () => {
-                this.submitter.state.submitting = true;
-            },
-			handleComplete: () => {
-				this.submitter.state.submitting = false;
-            },
+			handleSend: () => this.submitter.state.submitting = true,
+			handleComplete: () => this.submitter.state.submitting = false,
             handleSuccess: (json) => {
                 console.log(json);
 
                 if (json['redirect']) {
-                    location = json['redirect'];
+                    //location = json['redirect'];
                 }
 
                 if (json.error) {
-                    //$('#alert').prepend('<ui-alert type="danger">' + json['error'] + '</ui-alert>');
+                    this.form.state.error = json.error;
                 }
 
                 if (json.success) {
-                   // $('#alert').prepend('<div class="alert alert-success alert-dismissible"><i class="fa-solid fa-circle-exclamation"></i> ' + json.success + '</ui-alert>');
+                    this.form.state.success = json.success;
 
-                    //$('#shopping-cart').load('action.php?route=checkout/cart.list&language={{ language }}');
+					this.update();
                 }
             },
             handleError: (xhr, ajaxOptions, thrownError) => {
