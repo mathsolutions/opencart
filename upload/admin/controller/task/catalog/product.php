@@ -271,9 +271,9 @@ class Product extends \Opencart\System\Engine\Controller {
 				}
 
 				$attribute_groups[$attribute_info['attribute_group_id']][] = [
-					'attribute_id' => $attribute_info['attribute_id'],
+					'attribute_id' => (int)$attribute_info['attribute_id'],
 					'description'  => $attribute_description_data,
-					'sort_order'   => $attribute_info['sort_order']
+					'sort_order'   => (int)$attribute_info['sort_order']
 				];
 			}
 		}
@@ -293,10 +293,10 @@ class Product extends \Opencart\System\Engine\Controller {
 				}
 
 				$attribute_group_data[] = [
-					'attribute_group_id' => $attribute_group_info['attribute_group_id'],
+					'attribute_group_id' => (int)$attribute_group_info['attribute_group_id'],
 					'description'        => $attribute_group_description_data,
 					'attribute'          => $value,
-					'sort_order'         => $attribute_group_info['sort_order']
+					'sort_order'         => (int)$attribute_group_info['sort_order']
 				];
 			}
 		}
@@ -322,14 +322,13 @@ class Product extends \Opencart\System\Engine\Controller {
 					}
 
 					$option_value_data[] = [
-						'product_option_value_id' => $option_value['product_option_value_id'],
+						'product_option_value_id' => (int)$option_value['product_option_value_id'],
 						'description'             => $option_value_description_data,
 						'image'                   => $option_value['image'],
-						'quantity'                => $option_value['quantity'],
-						'price'                   => $option_value['price'],
-						'points'                  => $option_value['points'],
-						'weight'                  => $option_value['weight'],
-						'sort_order'              => $option_value['sort_order']
+						'quantity'                => (int)$option_value['quantity'],
+						'price'                   => (float)$option_value['price'],
+						'weight'                  => (float)$option_value['weight'],
+						'sort_order'              => (int)$option_value['sort_order']
 					];
 				}
 			}
@@ -343,10 +342,10 @@ class Product extends \Opencart\System\Engine\Controller {
 			}
 
 			$product_option_data[] = [
-				'product_option_id' => $option['product_option_id'],
+				'product_option_id' => (int)$option['product_option_id'],
 				'description'       => $option_description_data,
-				'type'              => $option['type'],
-				'value'             => $option['value'],
+				'type'              => (string)$option['type'],
+				'value'             => (string)$option['value'],
 				'option_value'      => $option_value_data,
 				'validation'        => $option['validation'],
 				'required'          => $option['required'],
@@ -366,18 +365,18 @@ class Product extends \Opencart\System\Engine\Controller {
 
 			if ($subscription_info && $subscription_info['status']) {
 				$subscription_plan_data[] = [
-					'subscription_plan_id' => $subscription_info['subscription_plan_id'],
-					'customer_group_id'    => $product_subscription['customer_group_id'],
-					'trial_price'          => $product_subscription['trial_price'],
-					'trial_frequency '     => $subscription_info['trial_frequency'],
-					'trial_duration'       => $subscription_info['trial_duration'],
-					'trial_cycle'          => $subscription_info['trial_cycle'],
-					'trial_status'         => $subscription_info['trial_status'],
-					'price'                => $product_subscription['price'],
-					'frequency '           => $subscription_info['frequency'],
-					'duration'             => $subscription_info['duration'],
-					'cycle'                => $subscription_info['cycle'],
-					'sort_order'           => $subscription_info['sort_order']
+					'subscription_plan_id' => (int)$subscription_info['subscription_plan_id'],
+					'customer_group_id'    => (int)$product_subscription['customer_group_id'],
+					'trial_price'          => (float)$product_subscription['trial_price'],
+					'trial_frequency '     => (string)$subscription_info['trial_frequency'],
+					'trial_duration'       => (int)$subscription_info['trial_duration'],
+					'trial_cycle'          => (int)$subscription_info['trial_cycle'],
+					'trial_status'         => (bool)$subscription_info['trial_status'],
+					'price'                => (float)$product_subscription['price'],
+					'frequency '           => (string)$subscription_info['frequency'],
+					'duration'             => (int)$subscription_info['duration'],
+					'cycle'                => (int)$subscription_info['cycle'],
+					'sort_order'           => (int)$subscription_info['sort_order']
 				];
 			}
 		}
