@@ -56,7 +56,7 @@ export default class AccountLogin extends WebComponent {
                     customer.login(json.customer);
 
 					if (json.products) {
-						for (let [ key, value ] of Object.entries(json.products)) {
+						for (let [key, value] of Object.entries(json.products)) {
 							cart.add(value.product_id, value.quantity, value.option, value.subscription_plan_id);
 						}
 					}
